@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width,
+    initial-scale=1.0,
+    maximum-scale=1.0,
+    user-scalable=no"
+>
+
+<title>
+DUEL — CHAOS PROTOCOL
+</title>
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+rel="stylesheet"
+>
+
+<link
+    rel="stylesheet"
+    href="style.css"
+>
+
+</head>
+
+<body>
+
+<canvas id="background"></canvas>
+
+<div id="particles"></div>
+
+<div id="flash"></div>
+
+<div id="vignette"></div>
+
+<header>
+
+<div class="logo">
+
+<span>✦</span>
+
+DUEL
+
+<small>
+CHAOS PROTOCOL
+</small>
+
+</div>
+
+<div
+id="connection"
+class="offline"
+>
+
+● OFFLINE
+
+</div>
+
+</header>
+
+
+<!-- ============================= -->
+<!-- HOME -->
+<!-- ============================= -->
+
+<section
+id="home"
+class="screen active"
+>
+
+<div class="home-container">
+
+<div class="reactor">
+
+<div class="reactor-core">
+⚡
+</div>
+
+</div>
+
+<div class="eyebrow">
+PRIVATE TWO PLAYER ARCADE
+</div>
+
+<h1>
+
+LET
+
+<br>
+
+<span>
+CHAOS
+</span>
+
+<br>
+
+DECIDE.
+
+</h1>
+
+<p class="description">
+
+Dos jugadores.
+
+Dos dispositivos.
+
+Una arena.
+
+Siete rondas.
+
+Y absolutamente ninguna garantía de que el juego vaya a portarse bien.
+
+</p>
+
+<div class="home-buttons">
+
+<button
+id="createButton"
+class="primary-button"
+>
+
+CREAR DUEL
+
+<span>↗</span>
+
+</button>
+
+<button
+id="joinButton"
+class="secondary-button"
+>
+
+UNIRME A DUEL
+
+</button>
+
+</div>
+
+<div class="features">
+
+<span>⚡ 7 RONDAS</span>
+
+<span>🎲 AZAR</span>
+
+<span>💥 CHAOS</span>
+
+<span>🔊 AUDIO</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- LOBBY -->
+<!-- ============================= -->
+
+<section
+id="lobby"
+class="screen"
+>
+
+<div class="glass-panel">
+
+<div class="eyebrow">
+PRIVATE ROOM
+</div>
+
+<h2>
+THE ARENA IS WAITING
+</h2>
+
+<div
+id="roomCode"
+class="room-code"
+>
+------
+</div>
+
+<button
+id="copyButton"
+class="secondary-button"
+>
+
+COPIAR CÓDIGO
+
+</button>
+
+<div class="players">
+
+<div class="player-card blue">
+
+<div class="player-icon">
+◉
+</div>
+
+<strong id="playerOne">
+PLAYER 1
+</strong>
+
+<small>
+READY
+</small>
+
+</div>
+
+<div class="vs">
+VS
+</div>
+
+<div class="player-card red">
+
+<div class="player-icon">
+◉
+</div>
+
+<strong id="playerTwo">
+WAITING...
+</strong>
+
+<small id="playerTwoStatus">
+WAITING
+</small>
+
+</div>
+
+</div>
+
+<p id="lobbyMessage">
+
+Manda este código a tu amigo.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- GAME -->
+<!-- ============================= -->
+
+<section
+id="game"
+class="screen game-screen"
+>
+
+<div class="scoreboard">
+
+<div class="score blue">
+
+<div>
+<span id="scoreName1">
+PLAYER 1
+</span>
+
+</div>
+
+<strong id="score1">
+0
+</strong>
+
+</div>
+
+
+<div class="round">
+
+<small>
+ROUND
+</small>
+
+<strong id="roundNumber">
+01
+</strong>
+
+<span id="challengeName">
+CHAOS
+</span>
+
+</div>
+
+
+<div class="score red">
+
+<strong id="score2">
+0
+</strong>
+
+<div>
+<span id="scoreName2">
+PLAYER 2
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+id="arena"
+class="arena"
+>
+
+<div
+id="arenaEffects"
+>
+</div>
+
+<div
+id="challenge"
+>
+</div>
+
+</div>
+
+
+<div
+id="gameStatus"
+class="game-status"
+>
+
+PREPÁRATE...
+
+</div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- END -->
+<!-- ============================= -->
+
+<section
+id="end"
+class="screen"
+>
+
+<div class="glass-panel result-panel">
+
+<div class="victory-symbol">
+✦
+</div>
+
+<div class="eyebrow">
+MATCH COMPLETE
+</div>
+
+<h2 id="winnerTitle">
+VICTORIA
+</h2>
+
+<div class="final-score">
+
+<strong id="finalOne">
+0
+</strong>
+
+<span>
+:
+</span>
+
+<strong id="finalTwo">
+0
+</strong>
+
+</div>
+
+<p id="winnerDescription">
+</p>
+
+<button
+id="rematchButton"
+class="primary-button"
+>
+
+REVANCHA ↻
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- MODAL -->
+<!-- ============================= -->
+
+<div
+id="modal"
+class="modal hidden"
+>
+
+<div class="modal-box">
+
+<button
+id="closeModal"
+class="close"
+>
+×
+</button>
+
+<div
+id="modalEyebrow"
+class="eyebrow"
+>
+CREATE ROOM
+</div>
+
+<h3 id="modalTitle">
+CREAR DUEL
+</h3>
+
+<input
+id="playerName"
+maxlength="16"
+placeholder="Tu apodo"
+autocomplete="off"
+>
+
+<input
+id="roomInput"
+maxlength="6"
+placeholder="Código de sala"
+autocomplete="off"
+>
+
+<button
+id="confirmButton"
+class="primary-button"
+>
+
+ENTRAR ↗
+
+</button>
+
+<p
+id="modalError"
+class="error"
+>
+</p>
+
+</div>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- SETTINGS -->
+<!-- ============================= -->
+
+<div class="settings">
+
+<button id="soundButton">
+🔊
+</button>
+
+<button id="fullscreenButton">
+⛶
+</button>
+
+</div>
+
+
+<script
+src="game.js"
+></script>
+
+</body>
+
+</html>
